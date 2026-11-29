@@ -83,3 +83,53 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 📂 Project Structure
+
+```text
+Bookify/
+├── my-app/
+│   ├── app/
+│   │   ├── (root)/
+│   │   │   ├── books/new/page.tsx       # PDF upload & book registration
+│   │   │   ├── subscriptions/page.tsx   # Pricing & plan limits
+│   │   │   └── page.tsx                 # Library homepage & live search
+│   │   ├── api/
+│   │   │   ├── upload/route.ts          # Vercel Blob file handler
+│   │   │   └── vapi/search-book/route.ts# VAPI semantic search tool hook
+│   │   ├── books/[slug]/page.tsx        # Voice assistant & transcript page
+│   │   ├── sign-in/ & sign-up/          # Clerk authentication routes
+│   │   ├── layout.tsx                   # Root layout with ClerkProvider & fonts
+│   │   └── globals.css                  # Tailwind styles & theme variables
+│   ├── components/
+│   │   ├── ui/                          # Button, Input, Form, Label, Sonner
+│   │   ├── BookCard.tsx                 # Book card display
+│   │   ├── FileUploader.tsx             # PDF drag & drop with canvas preview
+│   │   ├── HeroSection.tsx              # Banner component
+│   │   ├── Navbar.tsx                   # Top navigation with user profile
+│   │   ├── Search.tsx                   # Debounced search bar
+│   │   ├── Transcript.tsx               # Live conversation dialog
+│   │   ├── UploadForm.tsx               # Book creation form & validation
+│   │   ├── VapiControls.tsx             # Call controls, mute/unmute, timers
+│   │   └── VoiceSelector.tsx            # Custom voice selector dropdown
+│   ├── database/
+│   │   ├── models/                      # Book, BookSegment, VoiceSession
+│   │   └── mongoose.ts                  # Cached connection handler
+│   ├── hooks/
+│   │   ├── useSubscription.ts           # Tier & limits authorization
+│   │   └── useVapi.ts                   # VAPI Web SDK state & events
+│   ├── lib/
+│   │   ├── actions/                     # Server actions for books & sessions
+│   │   ├── constants.ts                 # Personas, voice options, file limits
+│   │   └── utils.ts                     # PDF text parsing & helpers
+│   └── types.d.ts                       # Shared TypeScript definitions
+└── README.md                            # Documentation
+```
+
+---
+
+## 📜 License
+
+This project is licensed under the MIT License.
