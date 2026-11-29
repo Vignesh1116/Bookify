@@ -10,7 +10,10 @@ import {getUserPlan} from "@/lib/subscription.server";
 
 export const getAllBooks = async (search?: string) => {
     try {
-        await connectToDatabase();
+        const conn = await connectToDatabase();
+        if (!conn) {
+            return { success: true, data: [] };
+        }
 
         let query = {};
 
@@ -41,7 +44,10 @@ export const getAllBooks = async (search?: string) => {
 
 export const checkBookExists = async (title: string) => {
     try {
-        await connectToDatabase();
+        const conn = await connectToDatabase();
+        if (!conn) {
+            return { exists: false };
+        }
 
         const slug = generateSlug(title);
 
@@ -67,7 +73,13 @@ export const checkBookExists = async (title: string) => {
 
 export const createBook = async (data: CreateBook) => {
     try {
-        await connectToDatabase();
+        const conn = await connectToDatabase();
+        if (!conn) {
+            return {
+                success: false,
+                error: "MongoDB connection is not configured. Please add MONGODB_URI to your .env.local file.",
+            };
+        }
 
         const slug = generateSlug(data.title);
 
@@ -126,7 +138,10 @@ export const createBook = async (data: CreateBook) => {
 
 export const getBookBySlug = async (slug: string) => {
     try {
-        await connectToDatabase();
+        const conn = await connectToDatabase();
+        if (!conn) {
+            return { success: false, error: "Database not connected" };
+        }
 
         const book = await Book.findOne({ slug }).lean();
 
