@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Serif, Mona_Sans } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { ui } from "@clerk/ui";
 import { shadcn } from "@clerk/ui/themes";
 import { Suspense } from "react";
 
@@ -33,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider appearance={{ theme: shadcn }}>
+    <ClerkProvider ui={ui} appearance={{ theme: shadcn }}>
       <html lang="en">
         <body
           className={`${ibmPlexSerif.variable} ${monaSans.variable} relative font-sans antialiased min-h-full flex flex-col`}
