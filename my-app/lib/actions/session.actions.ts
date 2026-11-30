@@ -7,7 +7,13 @@ import {getCurrentBillingPeriodStart} from "@/lib/subscription-constants";
 
 export const startVoiceSession = async (clerkId: string, bookId: string): Promise<StartSessionResult> => {
     try {
-        await connectToDatabase();
+        const conn = await connectToDatabase();
+        if (!conn) {
+            return {
+                success: false,
+                error: "Database not connected. Please configure MONGODB_URI in .env.local",
+            };
+        }
 
         // Limits/Plan to see whether a session is allowed.
         const { getUserPlan } = await import("@/lib/subscription.server");
@@ -54,7 +60,10 @@ export const startVoiceSession = async (clerkId: string, bookId: string): Promis
 
 export const endVoiceSession = async (sessionId: string, durationSeconds: number): Promise<EndSessionResult> => {
     try {
-        await connectToDatabase();
+        const conn = await connectToDatabase();
+        if (!conn) {
+            return { success: false, error: "Database not connected." };
+        }
 
         const result = await VoiceSession.findByIdAndUpdate(sessionId, {
             endedAt: new Date(),
@@ -69,4 +78,3 @@ export const endVoiceSession = async (sessionId: string, durationSeconds: number
         return { success: false, error: 'Failed to end voice session. Please try again later.' }
     }
 }
-
