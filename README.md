@@ -133,3 +133,14 @@ Bookify/
 ## 📜 License
 
 This project is licensed under the MIT License.
+
+## 🛠️ Scripts & Commands
+
+From the `my-app` directory, you can run:
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the Next.js development server with Turbopack |
+| `npm run build` | Builds the optimized production application |
+| `npm run start` | Starts the Next.js production server |
+| `npm run lint` | Runs ESLint to check for code quality and style |
