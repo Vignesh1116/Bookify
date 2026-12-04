@@ -17,7 +17,7 @@ Transform your books into interactive AI voice conversations. Upload PDFs, extra
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
