@@ -1,10 +1,10 @@
-# Bookified 📚🎙️
+# Bookified 
 
 Transform your books into interactive AI voice conversations. Upload PDFs, extract text and auto-generate covers, and converse with your documents using voice with low-latency AI assistants.
 
 ---
 
-## 🌟 Features
+##  Features
 
 - **Interactive AI Voice Chat**: Talk directly to your books using real-time voice streaming powered by VAPI AI.
 - **Automated Book Ingestion**: Drag-and-drop PDF uploads with automatic first-page cover generation and client-side rendering.
