@@ -32,7 +32,7 @@ Transform your books into interactive AI voice conversations. Upload PDFs, extra
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
