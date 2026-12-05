@@ -134,7 +134,7 @@ Bookify/
 
 This project is licensed under the MIT License.
 
-## 🛠️ Scripts & Commands
+##  Scripts & Commands
 
 From the `my-app` directory, you can run:
 
